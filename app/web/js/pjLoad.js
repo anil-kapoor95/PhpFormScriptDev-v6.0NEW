@@ -43,35 +43,60 @@
 			this.$loader = pjQ.$('#pjCF_loader_' + this.opts.fid);
 			self.bindForm();
 			
+			// "Form source code" version: the HTML has no selector yet, so it is put in front of the form
+			if (this.opts.lang_selector && this.$container.find(".pjCF-lang-selector").length === 0) {
+				this.$container.prepend(this.opts.lang_selector);
+			}
+			
 			// language selector: load the form again in the picked language
 			this.$container.on("click.cf", ".pjCF-lang-item", function (e) {
 				if (e && e.preventDefault) {
 					e.preventDefault();
 				}
-				var i, src, scripts = document.getElementsByTagName("script"), orig = null, fresh,
+				var i, src, scripts = document.getElementsByTagName("script"), orig = null, prev = null, fresh,
 					locale = pjQ.$(this).attr("data-locale"),
-					marker = "controller=pjFront&action=pjActionLoad&fid=" + self.opts.fid;
+					marker = "controller=pjFront&action=pjActionLoad(Js)?&fid=" + self.opts.fid;
 				for (i = scripts.length - 1; i >= 0; i--) {
 					src = scripts[i].getAttribute("src") || "";
 					if (scripts[i].getAttribute("data-pjcf-lang") === "1") {
-						scripts[i].parentNode.removeChild(scripts[i]);
+						// script added by an earlier language switch: remember it, it may be the only one left
+						if (prev === null) {
+							prev = scripts[i];
+						}
 					} else if (new RegExp(marker + "(&|$)").test(src)) {
 						orig = scripts[i];
 					}
 				}
-				if (orig === null) {
+				var base = orig || prev;
+				if (base === null) {
 					return false;
 				}
-				src = orig.getAttribute("src").replace(/([?&])locale=[^&]*&?/, "$1").replace(/[?&]$/, "");
+				src = base.getAttribute("src").replace("action=pjActionLoadJs", "action=pjActionLoad").replace(/([?&])locale=[^&]*&?/, "$1").replace(/[?&]$/, "");
 				fresh = document.createElement("script");
 				fresh.type = "text/javascript";
 				fresh.setAttribute("data-pjcf-lang", "1");
 				fresh.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "locale=" + encodeURIComponent(locale);
-				var wrapper = document.getElementById("pjWrapperContactForm_" + self.opts.fid);
+				var wrapper = document.getElementById("pjWrapperContactForm_" + self.opts.fid),
+					anchor = (wrapper && wrapper.contains(base)) ? wrapper : base;
+				// the source code version keeps its script inside the wrapper: the new script goes next to the wrapper
+				anchor.parentNode.insertBefore(fresh, anchor);
+				if (prev !== null && prev !== base && prev.parentNode) {
+					prev.parentNode.removeChild(prev);
+				}
+				if (base === prev && base.parentNode) {
+					base.parentNode.removeChild(base);
+				}
 				if (wrapper && wrapper.parentNode) {
+					// the source code version has its stylesheet links inside the wrapper: keep them, or the form loses its styling
+					var links = wrapper.getElementsByTagName("link"), keep = [];
+					for (i = 0; i < links.length; i++) {
+						keep.push(links[i]);
+					}
+					for (i = 0; i < keep.length; i++) {
+						wrapper.parentNode.insertBefore(keep[i], wrapper);
+					}
 					wrapper.parentNode.removeChild(wrapper);
 				}
-				orig.parentNode.insertBefore(fresh, orig);
 				return false;
 			});
 			

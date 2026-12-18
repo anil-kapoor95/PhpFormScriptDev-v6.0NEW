@@ -63,6 +63,18 @@ var pjQ = pjQ || {},
 		folder: "<?php echo PJ_INSTALL_URL; ?>",
 		fid: <?php echo $_GET['fid']; ?>,
 		locale: <?php echo !empty($tpl['locale_id']) ? (int) $tpl['locale_id'] : 0; ?>,
+		lang_selector: <?php
+		// only for the plain script (pjActionLoadJs): the one-script embed already holds the selector in its HTML
+		// and runs this file inside a quoted string, where a JSON string with escapes would break
+		if (isset($_GET['action']) && $_GET['action'] == 'pjActionLoadJs')
+		{
+			ob_start();
+			include PJ_VIEWS_PATH . 'pjFront/elements/langselector.php';
+			echo json_encode(trim(ob_get_clean()));
+		} else {
+			echo '""';
+		}
+		?>,
 
 		form: "pjCF_form_<?php echo $_GET['fid'];?>",
 		week_start: <?php echo $tpl['option_arr']['o_week_start']; ?>,
