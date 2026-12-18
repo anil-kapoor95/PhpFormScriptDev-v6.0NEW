@@ -1,0 +1,111 @@
+@CHARSET "UTF-8";
+
+body [id^="pjWrapper"]{
+	background-color: transparent !important;
+}
+
+#pjWrapper .pjCF-form label.cf-heading-large{
+	font-size: 32px;
+}
+#pjWrapper .pjCF-form label.cf-heading-medium{
+	font-size: 24px;
+}
+#pjWrapper .pjCF-form label.cf-heading-small{
+	font-size: 18px;
+}
+#pjWrapper .pjCF-form label.pjCfLeftAlign{
+	text-align: left !important;
+}
+#pjWrapper input[type="checkbox"], 
+#pjWrapper input[type="radio"] {
+    margin-top: 2px !important;
+}
+/* ==========================================================================
+	#pjCfTime
+========================================================================== */
+#pjWrapper .pjCfTime .input-group-addon { cursor: pointer; }
+#pjWrapper .pjCfTime .form-control { border-radius: 4px 0 0 4px; }
+
+/* ==========================================================================
+	#pjCfCheckbox
+========================================================================== */
+#pjWrapper .pjCfCheckbox .form-control { width: auto; margin-top: 0; cursor: pointer; }
+
+/* ==========================================================================
+	#pjCfRadio
+========================================================================== */
+#pjWrapper .pjCfRadio { display: inline-block; padding-right: 5px; }
+
+/* ==========================================================================
+	#pjCfUpload
+========================================================================== */
+#pjWrapper .pjCfUploadField { padding-top: 6px; }
+#pjWrapper .pjCfUploadField input { cursor: pointer; }
+/* ==========================================================================
+	#Responsive
+========================================================================== */
+@media only screen and ( max-width: 768px ) {
+	#pjWrapper .pjCfCalendarFirst { padding-bottom: 15px; }
+	
+	#pjWrapper .pjCfCheckbox .col-sm-3,
+	#pjWrapper .pjCfCheckbox .col-sm-6 { float: left; width: auto; }
+	#pjWrapper .pjCfCheckbox .control-label { padding-top: 6px; }
+}
+/* Language selector (shown when the multi-language mode and the option are on) */
+#pjWrapper .pjCF-lang-selector{
+	text-align: right;
+	margin-bottom: 10px;
+}
+#pjWrapper .pjCF-lang{
+	display: inline-block;
+	position: relative;
+	text-align: left;
+}
+#pjWrapper .pjCF-lang summary{
+	cursor: pointer;
+	list-style: none;
+	padding: 4px 8px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	background: #fff;
+	color: #333;
+	font-size: 13px;
+}
+#pjWrapper .pjCF-lang summary::-webkit-details-marker{
+	display: none;
+}
+#pjWrapper .pjCF-lang summary:after{
+	content: "\25BE";
+	margin-left: 6px;
+}
+#pjWrapper .pjCF-lang img{
+	width: 18px;
+	height: auto;
+	vertical-align: middle;
+	margin-right: 4px;
+}
+#pjWrapper .pjCF-lang ul{
+	position: absolute;
+	right: 0;
+	z-index: 20;
+	min-width: 100%;
+	margin: 2px 0 0;
+	padding: 4px 0;
+	list-style: none;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	background: #fff;
+	box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+#pjWrapper .pjCF-lang ul li a{
+	display: block;
+	padding: 4px 10px;
+	color: #333;
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+#pjWrapper .pjCF-lang ul li a:hover,
+#pjWrapper .pjCF-lang ul li a.pjCF-lang-active{
+	background: #f1f1f1;
+}
